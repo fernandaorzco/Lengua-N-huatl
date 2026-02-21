@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Palabras de la Tierra</title>
+<link rel="stylesheet" href="https://use.typekit.net/qpa2rzj.css">
+
+<style>
+
+@font-face{font-family:Gardein;src:url(Gardein.ttf);}
+@font-face{font-family:Apparat;src:url(Apparat.ttf);}
+
+body{
+margin:0;
+background:rgba(200, 198, 106, 0.6);
+text-align:center;
+font-family:"apparat", sans-serif;
+}
+
+/* ================= HEADER RESPONSIVE REAL ================= */
+
+header{
+width:100%;
+}
+
+header img{
+width:100%;
+height:auto;
+display:block;
+}
+
+/* ================= INTRO ================= */
+
+.intro{
+max-width:900px;
+margin:30px auto 10px auto;
+padding:0 30px;
+font-size:20px;
+line-height:1.6;
+color:#000;
+}
+
+.intro h3{
+font-family:"apparat", sans-serif;
+font-size:32px;
+margin-bottom:10px;
+}
+
+.intro p{
+margin:10px 0;
+}
+
+/* ================= MENSAJE CATEGORIA ================= */
+
+#estadoCategoria{
+display:none;
+margin:20px auto 0 auto;
+padding:14px 35px;
+background:white;
+border-radius:40px;
+font-size:20px;
+color:#4f7666;
+width:fit-content;
+box-shadow:0 4px 12px rgba(0,0,0,0.08);
+font-family:"apparat", sans-serif; /* ← FORZADO APPARAT */
+}
+
+/* ================= INSTRUCCIÓN ================= */
+
+.instruccion{
+font-size:24px;
+margin-top:10px;
+margin-bottom:10px;
+color:#4f7666;
+letter-spacing:2px;
+}
+
+/* ================= CATEGORIAS ================= */
+
+.categorias{
+display:flex;
+gap:40px;
+justify-content:center;
+flex-wrap:wrap;
+padding:30px 40px 20px 40px;
+}
+
+.cat{
+width:240px;
+height:240px;
+cursor:pointer;
+transition:.4s ease;
+}
+
+.cat img{
+width:100%;
+height:100%;
+object-fit:contain;
+}
+
+.cat:hover{
+transform:scale(1.08);
+}
+
+/* ================= SECCION FINAL ================= */
+
+.seccion-final{
+margin-top:10px;
+}
+
+.info-proyecto{
+max-width:900px;
+margin:20px auto 10px auto;
+padding:0 30px;
+font-size:18px;
+line-height:1.6;
+color:#000;
+}
+
+.logos{
+display:flex;
+justify-content:center;
+align-items:center;
+gap:30px;
+padding-top:15px;
+flex-wrap:wrap;
+margin-bottom:60px;
+}
+
+.logos img{
+height:65px;
+opacity:0.9;
+transition:.3s ease;
+}
+
+.logos img:hover{
+opacity:1;
+transform:scale(1.05);
+}
+
+/* ================= BOTON VOLVER ================= */
+
+#volverBtn{
+position:fixed;
+top:20px;
+left:20px;
+padding:10px 25px;
+border:none;
+border-radius:30px;
+background:white;
+cursor:pointer;
+display:none;
+font-size:16px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* ================= TARJETAS ================= */
+
+.contenedor{
+display:flex;
+gap:60px;
+justify-content:center;
+flex-wrap:wrap;
+padding:40px;
+}
+
+.card{
+width:230px;
+height:230px;
+perspective:1200px;
+cursor:pointer;
+transition:transform .5s ease, box-shadow .5s ease;
+animation:entrada .6s ease forwards;
+opacity:0;
+}
+
+@keyframes entrada{
+from{opacity:0;transform:translateY(20px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+.card:hover{
+transform:translateY(-8px) scale(1.04);
+box-shadow:0 15px 25px rgba(0,0,0,0.15);
+}
+
+.inner{
+width:100%;
+height:100%;
+position:relative;
+transition:transform .8s ease;
+transform-style:preserve-3d;
+}
+
+.card.activa .inner{
+transform:rotateY(180deg);
+}
+
+.front,.back{
+position:absolute;
+width:100%;
+height:100%;
+backface-visibility:hidden;
+border-radius:25px;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.front img{
+width:100%;
+height:100%;
+object-fit:cover;
+border-radius:25px;
+}
+
+.back{
+background:#4f7666;
+color:white;
+transform:rotateY(180deg);
+font-size:24px;
+}
+
+strong{
+color:#580409;
+font-family:"apparat", sans-serif;
+font-style:italic;
+}
+
+@media(max-width:768px){
+.card{width:160px;height:160px;}
+.cat{width:180px;height:180px;}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER CAMBIADO A IMG REAL -->
+<header>
+<img src="banner_formulario.png" alt="Banner Palabras de la Tierra">
+</header>
+
+<div class="intro">
+<h3>¡Bienvenido a Entre Raíces y Palabras!</h3><br>
+<p>Descubre la riqueza del náhuatl a través de palabras cotidianas.</p>
+<p><strong>Selecciona una categoría, haz clic en cualquier palabra para escucharla en náhuatl original y conocer su traducción al español.</strong></p>
+<p>¡Explora, escucha y aprende!</p>
+</div>
+
+<div id="estadoCategoria"></div>
+<div class="instruccion"></div>
+<button id="volverBtn" onclick="volver()">← Volver</button>
+
+<div class="categorias">
+<div class="cat" onclick="mostrar('elementos','Elementos')">
+<img src="categorias/elementos2.png">
+</div>
+<div class="cat" onclick="mostrar('plantas','Plantas')">
+<img src="categorias/plantas2.png">
+</div>
+<div class="cat" onclick="mostrar('flores','Flores')">
+<img src="categorias/flores2.png">
+</div>
+<div class="cat" onclick="mostrar('alimentos','Alimentos')">
+<img src="categorias/alimentos2.png">
+</div>
+</div>
+
+<div class="seccion-final">
+<div class="info-proyecto">
+<p><br><br>
+<strong>"Entre Raíces y Palabras"</strong> es una actividad asociada al proyecto de maestría 
+<strong>"Palabras de la Tierra"</strong>, un esfuerzo colectivo para preservar y difundir el náhuatl.
+Agradecemos la colaboración de:
+</p>
+</div>
+<br><br>
+<div class="logos">
+<img src="uamc.png">
+<img src="madic.png">
+<img src="unam.png" style="width:6%; height:auto;">
+<img src="jardin.png" style="width:8%; height:auto;">
+<img src="botanico.png" style="width:6%; height:auto;">
+</div>
+</div>
+
+<div id="contenido" class="contenedor"></div>
+
+<script>
+
+let bloqueado=false;
+
+const datos={
+elementos:[["19","atl","Agua"],["16","ehecatl","Viento"],["17","tlalli","Tierra"]],
+plantas:[["01","epazotl","Epazote"],["12","nopalli","Nopal"],["11","milpan","Milpa"],["23","quilitl","Quelite"],["18","milli","Parcela"]],
+flores:[["13","xochitl","Flor"],["21","tonalxihuitl","Manzanilla"],["24","ayoxochquilitl","Flor de calabaza"],["28","tlilxochitl","Vainilla"]],
+alimentos:[["10","centli","Maíz (mazorca)"],["03","chayotli","Chayote"],["14","nochtli","Tuna"],["02","ahuacatl","Aguacate"],["05","ayotli","Calabaza"],["06","cacahuatl","Cacao"],["08","camotli","Camote"],["07","chilli","Chile"],["04","cuitlacochin","Huitlacoche"],["09","etl","Frijol"],["25","elotl","Elote"],["22","xilotl","Elote tierno"],["15","tomatl","Tomate"],["20","texocotl","Tejocote"],["26","tlaolli","Maíz (desgranado)"],["27","xicamatl","Jícama"]]
+};
+
+function mostrar(cat,nombre){
+history.pushState({categoria:cat},"","#"+cat);
+document.querySelector(".categorias").style.display="none";
+document.querySelector(".instruccion").style.display="none";
+document.querySelector(".seccion-final").style.display="none";
+volverBtn.style.display="block";
+estadoCategoria.style.display="block";
+estadoCategoria.innerHTML="Usted está en la categoría: "+nombre;
+contenido.innerHTML="";
+contenido.style.display="flex";
+
+datos[cat].forEach(e=>{
+contenido.innerHTML+=`
+<div class="card" onclick="flip(this)">
+<div class="inner">
+<div class="front">
+<img src="imagenes/stickers_web-${e[0]}.png">
+</div>
+<div class="back">
+${e[2]}
+<audio preload="auto" src="audios/${e[1]}.mp3"></audio>
+</div>
+</div>
+</div>`;
+});
+}
+
+function flip(card){
+if(bloqueado) return;
+let audio=card.querySelector("audio");
+bloqueado=true;
+card.classList.add("activa");
+audio.currentTime=0;
+audio.play().catch(()=>{bloqueado=false;});
+audio.onended=()=>{
+card.classList.remove("activa");
+bloqueado=false;
+};
+}
+
+function volver(){
+history.pushState({}, "", "#inicio");
+contenido.innerHTML="";
+contenido.style.display="none";
+estadoCategoria.style.display="none";
+document.querySelector(".categorias").style.display="flex";
+document.querySelector(".instruccion").style.display="block";
+document.querySelector(".seccion-final").style.display="block";
+volverBtn.style.display="none";
+bloqueado=false;
+}
+
+window.onpopstate=function(){volver();};
+
+</script>
+
+</body>
+</html>
